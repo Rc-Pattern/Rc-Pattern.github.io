@@ -199,6 +199,16 @@
             'testimonials.t2_role': 'Клиент',
             'testimonials.t3': 'Сделали все довольно быстро и качественно. Однозначно пять звезд.',
             'testimonials.t3_role': 'Клиент',
+            'testimonials.t4': 'Все шикарно сделано так же, как я и хотела рекомендую!',
+            'testimonials.t4_role': 'Клиент',
+            'testimonials.t5': 'Быстро и качественно спасибо',
+            'testimonials.t5_role': 'Клиент',
+            'testimonials.t6': 'КЛАССНЫЙ СКИН!!!',
+            'testimonials.t6_role': 'Клиент',
+            'testimonials.t7': 'Супер, мне понравилось:)',
+            'testimonials.t7_role': 'Клиент',
+            'testimonials.t8': 'Сделал довольно быстро и хорошо',
+            'testimonials.t8_role': 'Клиент',
             'services.kicker': 'Rc-Pattern',
             'services.title': 'Наши услуги',
             'services.subtitle': 'Что мы предлагаем',
@@ -208,14 +218,14 @@
             'services.logos_desc': 'Создание уникальных логотипов, которые отражают суть вашего бренда и запоминаются клиентам',
             'services.banners': 'Баннеры',
             'services.banners_desc': 'Профессиональные баннеры для социальных сетей, сайтов и рекламных кампаний',
-            'services.branding': 'Визуальная айдентика',
-            'services.branding_desc': 'Комплексное оформление бренда: от визиток до фирменного стиля',
-            'services.discord': 'Дизайн для Discord',
-            'services.discord_desc': 'Оформление серверов, эмодзи, стикеры и другие элементы для Discord',
-            'services.social': 'Социальные сети',
-            'services.social_desc': 'Оформление профилей, постов и обложек для всех популярных платформ',
-            'services.previews': 'Превью и обложки',
-            'services.previews_desc': 'Яркие и привлекательные обложки для видео, подкастов и других проектов',
+            'services.branding': 'Превью',
+            'services.branding_desc': 'Яркие превью и обложки для видео, подкастов и других проектов',
+            'services.discord': 'Постеры',
+            'services.discord_desc': 'Постеры для соцсетей и печати',
+            'services.social': 'Арты',
+            'services.social_desc': 'Рисунки и арты на заказ',
+            'services.previews': 'Скины',
+            'services.previews_desc': 'Отрисовка скинов персонажей по описанию клиента',
             'process.title': 'Как мы работаем',
             'process.subtitle': 'Четыре простых шага от идеи до готового результата',
             'process.step1_title': 'Бриф',
@@ -355,6 +365,16 @@
             'testimonials.t2_role': 'Client',
             'testimonials.t3': 'They did everything quite fast and with high quality. Definitely five stars.',
             'testimonials.t3_role': 'Client',
+            'testimonials.t4': 'Everything is done great, just as I wanted. I recommend!',
+            'testimonials.t4_role': 'Client',
+            'testimonials.t5': 'Fast and high quality, thank you',
+            'testimonials.t5_role': 'Client',
+            'testimonials.t6': 'COOL SKIN!!!',
+            'testimonials.t6_role': 'Client',
+            'testimonials.t7': 'Super, I liked it :)',
+            'testimonials.t7_role': 'Client',
+            'testimonials.t8': 'Did it quite fast and well',
+            'testimonials.t8_role': 'Client',
             'services.kicker': 'Rc-Pattern',
             'services.title': 'Our Services',
             'services.subtitle': 'What we offer',
@@ -364,14 +384,14 @@
             'services.logos_desc': 'Creating unique logos that reflect the essence of your brand and are memorable to customers',
             'services.banners': 'Banners',
             'services.banners_desc': 'Professional banners for social media, websites and advertising campaigns',
-            'services.branding': 'Visual Identity',
-            'services.branding_desc': 'Comprehensive brand design: from business cards to corporate style',
-            'services.discord': 'Discord Design',
-            'services.discord_desc': 'Server design, emojis, stickers and other elements for Discord',
-            'services.social': 'Social Media',
-            'services.social_desc': 'Profile design, posts and covers for all popular platforms',
-            'services.previews': 'Previews and Covers',
-            'services.previews_desc': 'Bright and attractive covers for videos, podcasts and other projects',
+            'services.branding': 'Previews',
+            'services.branding_desc': 'Bright previews and covers for videos, podcasts and other projects',
+            'services.discord': 'Posters',
+            'services.discord_desc': 'Posters for social media and print',
+            'services.social': 'Art',
+            'services.social_desc': 'Drawings and custom art',
+            'services.previews': 'Skins',
+            'services.previews_desc': 'Character skin drawing based on the client description',
             'process.title': 'How we work',
             'process.subtitle': 'Four simple steps from idea to result',
             'process.step1_title': 'Brief',
@@ -455,6 +475,219 @@
             const next = current === 'ru' ? 'en' : 'ru';
             localStorage.setItem('lang', next);
             applyLang(next);
+        });
+    }
+
+    // ============================
+    // Works Lightbox
+    // ============================
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox) {
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const workImages = document.querySelectorAll('.work-media img, .service-media img');
+        const closeLightbox = () => {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+        workImages.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.currentSrc || img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', e => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        });
+    }
+
+    // ============================
+    // Reviews Slider (home)
+    // ============================
+    const reviewsTrack = document.getElementById('reviewsTrack');
+    if (reviewsTrack) {
+        const reviewsPrev = document.getElementById('reviewsPrev');
+        const reviewsNext = document.getElementById('reviewsNext');
+        const reviewsDots = document.getElementById('reviewsDots');
+        const cards = Array.from(reviewsTrack.children);
+
+        // Clone the cards before and after the original set for an endless loop.
+        cards.forEach(card => {
+            const clone = card.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            reviewsTrack.insertBefore(clone, cards[0]);
+        });
+        cards.forEach(card => {
+            const clone = card.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            reviewsTrack.appendChild(clone);
+        });
+
+        let metric = { step: 0, setWidth: 0, offset: 0, visible: 1 };
+        const measure = () => {
+            const cardWidth = cards[0] ? cards[0].getBoundingClientRect().width : 0;
+            const styles = getComputedStyle(reviewsTrack);
+            const gap = parseFloat(styles.columnGap) || 0;
+            const offset = parseFloat(styles.paddingLeft) || 0;
+            const step = cardWidth + gap;
+            const visible = step > 0 ? Math.max(1, Math.round((reviewsTrack.clientWidth + gap) / step)) : 1;
+            metric = {
+                step,
+                setWidth: step * cards.length,
+                offset,
+                visible: Math.min(visible, cards.length)
+            };
+        };
+
+        const getPages = () => Math.max(1, Math.ceil(cards.length / metric.visible));
+        const wrapIndex = (index) => {
+            const n = cards.length;
+            return n ? ((index % n) + n) % n : 0;
+        };
+
+        // Jump without animation and without snapping.
+        const jumpTo = (left) => {
+            const prevSnap = reviewsTrack.style.scrollSnapType;
+            const prevBehavior = reviewsTrack.style.scrollBehavior;
+            reviewsTrack.style.scrollSnapType = 'none';
+            reviewsTrack.style.scrollBehavior = 'auto';
+            reviewsTrack.scrollLeft = left;
+            void reviewsTrack.offsetWidth;
+            reviewsTrack.style.scrollSnapType = prevSnap;
+            reviewsTrack.style.scrollBehavior = prevBehavior;
+        };
+
+        const allCards = Array.from(reviewsTrack.children);
+        const middleCards = allCards.slice(cards.length, cards.length * 2);
+
+        // Nearest card to the current scroll position, as an original index.
+        const getNearestCard = () => {
+            const x = reviewsTrack.scrollLeft;
+            let bestPos = 0;
+            let bestIndex = 0;
+            let bestDist = Infinity;
+            allCards.forEach((card, pos) => {
+                const dist = Math.abs(card.offsetLeft - x);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestPos = pos;
+                    bestIndex = pos % cards.length;
+                }
+            });
+            return { pos: bestPos, index: bestIndex };
+        };
+
+        const getCardIndex = () => getNearestCard().index;
+
+        // Move the scroll position to the same card in the middle set so the loop stays seamless.
+        const normalize = () => {
+            if (!middleCards.length || !cards.length) return;
+            const index = getNearestCard().index;
+            const target = middleCards[index].offsetLeft;
+            if (Math.abs(target - reviewsTrack.scrollLeft) > 1) jumpTo(target);
+        };
+
+        let currentIndex = 0;
+
+        const setActiveDot = (index) => {
+            const pages = getPages();
+            const active = Math.min(pages - 1, Math.round(index / metric.visible));
+            const dots = Array.from(reviewsDots.children);
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === active));
+        };
+
+        const renderDots = () => {
+            const pages = getPages();
+            reviewsDots.innerHTML = '';
+            for (let i = 0; i < pages; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'reviews-dot';
+                dot.setAttribute('aria-label', 'Отзыв ' + (i + 1));
+                dot.addEventListener('click', () => {
+                    goTo(i * metric.visible);
+                });
+                reviewsDots.appendChild(dot);
+            }
+            setActiveDot(currentIndex);
+        };
+
+        // Pick the copy of the card (left, middle or right set) closest to the current position.
+        const getTargetForIndex = (index, direction = 0) => {
+            const n = cards.length;
+            const current = reviewsTrack.scrollLeft;
+            const positions = [allCards[index], allCards[n + index], allCards[2 * n + index]]
+                .filter(Boolean)
+                .map(card => card.offsetLeft);
+            let best = positions[0];
+            let bestScore = Infinity;
+            positions.forEach(pos => {
+                let score = Math.abs(pos - current);
+                if (direction && (pos - current) * direction <= 0) score += 100000;
+                if (score < bestScore) {
+                    bestScore = score;
+                    best = pos;
+                }
+            });
+            return best;
+        };
+
+        const goToIndex = (index, direction = 0) => {
+            if (!metric.step || !cards.length) return;
+            currentIndex = wrapIndex(index);
+            setActiveDot(currentIndex);
+            const target = getTargetForIndex(currentIndex, direction);
+            reviewsTrack.scrollTo({ left: target, behavior: 'smooth' });
+        };
+
+        const goTo = (index) => {
+            goToIndex(wrapIndex(index));
+        };
+
+        const goByPage = (direction) => {
+            if (!metric.step || !metric.setWidth) return;
+            goToIndex(currentIndex + direction * metric.visible, direction);
+        };
+
+        reviewsPrev.addEventListener('click', () => {
+            goByPage(-1);
+        });
+        reviewsNext.addEventListener('click', () => {
+            goByPage(1);
+        });
+
+        let settleTimer;
+        reviewsTrack.addEventListener('scroll', () => {
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(() => {
+                normalize();
+                currentIndex = getCardIndex();
+                setActiveDot(currentIndex);
+            }, 180);
+        }, { passive: true });
+
+        // Start on the original set.
+        measure();
+        currentIndex = 0;
+        jumpTo(metric.offset + metric.setWidth);
+        renderDots();
+
+        window.addEventListener('resize', () => {
+            measure();
+            if (getPages() !== reviewsDots.children.length) {
+                renderDots();
+            }
+            normalize();
+            currentIndex = getCardIndex();
+            setActiveDot(currentIndex);
         });
     }
 
