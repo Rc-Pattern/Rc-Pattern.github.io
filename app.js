@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const page = document.body.getAttribute('data-page') || 'home';
+
     // ============================
     // Navigation Scroll Effect
     // ============================
@@ -11,18 +13,11 @@
     const backToTop = document.getElementById('backToTop');
 
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            mainNav.classList.add('scrolled');
-        } else {
-            mainNav.classList.remove('scrolled');
+        if (mainNav) {
+            mainNav.classList.toggle('scrolled', window.scrollY > 50);
         }
-
         if (backToTop) {
-            if (window.scrollY > 500) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
+            backToTop.classList.toggle('visible', window.scrollY > 500);
         }
     });
 
@@ -33,12 +28,13 @@
     }
 
     // ============================
-    // Active Navigation Link
+    // Active Navigation Link (home page)
     // ============================
     const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
+    const navLinks = document.querySelectorAll('.nav-link[data-section]');
 
     function updateActiveLink() {
+        if (page !== 'home') return;
         const scrollPos = window.scrollY + 100;
 
         sections.forEach(section => {
@@ -106,11 +102,37 @@
     const translations = {
         ru: {
             'nav.about': 'О нас',
+            'nav.works': 'Работы',
             'nav.team': 'Команда',
             'nav.services': 'Услуги',
+            'nav.faq': 'Вопросы',
             'nav.contact': 'Связь',
+            'hero.order': 'Заказать',
+            'order.title': 'Заказать работу',
+            'order.subtitle': 'Напишите нам в Telegram — обсудим задачу, сроки и стоимость',
+            'order.label': 'Что нужно сделать',
+            'order.cat1': 'Логотип',
+            'order.cat2': 'Баннер',
+            'order.cat3': 'Айдентика',
+            'order.cat4': 'Discord',
+            'order.cat5': 'Соцсети',
+            'order.cat6': 'Превью и обложки',
+            'order.cat7': 'Арт',
+            'order.cat8': 'Скин',
+            'order.cat9': 'Другое',
+            'order.type': 'Тип',
+            'order.placeholder': 'Опишите задачу, стиль, сроки и пожелания',
+            'order.submit': 'Написать в Telegram',
+            'order.hint': 'Откроется Telegram с готовым сообщением',
+            'order.copied': 'Сообщение скопировано — вставьте его в чат (Ctrl+V)',
             'hero.tagline': 'Студия дизайна',
             'hero.description': 'Создаём логотипы, баннеры и визуальные решения для бизнеса и личных брендов',
+            'marquee.logos': 'ЛОГОТИПЫ',
+            'marquee.banners': 'БАННЕРЫ',
+            'marquee.identity': 'ВИЗУАЛЬНАЯ АЙДЕНТИКА',
+            'marquee.decor': 'ОФОРМЛЕНИЕ',
+            'marquee.design': 'ДИЗАЙН',
+            'marquee.branding': 'БРЕНДИНГ',
             'about.title': 'О нас',
             'about.subtitle': 'Rc-Pattern - это...',
             'about.intro': 'Студия графического дизайна, специализирующаяся на создании логотипов, баннеров и визуальной айдентики.',
@@ -121,18 +143,67 @@
             'about.experience': 'Года опыта',
             'about.works': 'Работ',
             'about.creativity': 'Креативности',
+            'team.kicker': 'Rc-Pattern',
             'team.title': 'Наша команда',
             'team.subtitle': 'Эти люди работают каждый день, чтобы сделать наших клиентов счастливыми',
-            'team.owner': 'Владелец',
-            'team.marketing_director': 'Директор по маркетингу',
-            'team.design_director': 'Дизайн-директор',
-            'team.clarise007_desc': 'Руководит дизайнерским процессом и создаёт уникальные визуальные решения',
-            'team.ray_desc': 'Отвечает за маркетинг, продвижение и развитие студии',
-            'partners.title': 'Наши партнёры',
-            'partners.subtitle': 'Если вас интересует партнерство или спонсорство, пожалуйста, свяжитесь с нами',
-            'partners.designer': 'Дизайнер',
+            'team.all': 'Вся команда',
+            'team.clarise007_position': 'CEO・Дизайн директор・Арт-дизайнер',
+            'team.clarise007_desc': 'Руководит студией и дизайном, создаёт визуальные решения',
+            'team.shtordin_position': 'Директор по маркетингу',
+            'team.shtordin_desc': 'Отвечает за маркетинг, продвижение и развитие студии',
+            'team.alliva8_position': 'Арт-дизайнер',
+            'team.alliva8_desc': 'Создаёт арты, баннеры и оформление для проектов студии',
+            'team.zozhaa_position': 'Арт-дизайнер',
+            'team.zozhaa_desc': 'Создаёт арты и визуальные решения для проектов студии',
+            'team.rel1ca_position': 'Арт-дизайн директор',
+            'team.rel1ca_desc': 'Направляет арт-команду и следит за качеством работ',
+            'why.cta': 'Почему мы',
+            'why.title': 'Почему мы',
+            'why.subtitle': 'Что вы получаете, когда работаете с нами',
+            'why.c1_title': 'Точно по брифу',
+            'why.c1_desc': 'Слушаем задачу и делаем так, как нужно вам, а не как проще нам',
+            'why.c2_title': 'Быстрые сроки',
+            'why.c2_desc': 'Простые работы занимают пару дней. Точный срок называем до старта',
+            'why.c3_title': 'Всегда на связи',
+            'why.c3_desc': 'Отвечаем в Telegram и Discord, держим вас в курсе на каждом этапе',
+            'why.c4_title': 'Правки включены',
+            'why.c4_desc': 'Дорабатываем выбранный вариант по вашим комментариям',
+            'works.kicker': 'Rc-Pattern',
+            'works.title': 'Наши работы',
+            'works.subtitle': 'Несколько примеров наших работ',
+            'works.all': 'Больше работ',
+            'works.order': 'Хочу так же',
+            'works.w1_tag': 'Скины',
+            'works.w1_title': 'Скин персонажа',
+            'works.w1_desc': 'Отрисовка скина по описанию клиента',
+            'works.w2_tag': 'Арт',
+            'works.w2_title': 'Арты',
+            'works.w2_desc': 'Рисунки и арты на заказ',
+            'works.w3_tag': 'Обложки',
+            'works.w3_title': 'Обложка для видео',
+            'works.w3_desc': 'Обложка и превью для ролика',
+            'works.w4_tag': 'Сайты',
+            'works.w4_title': 'Оформление сайта',
+            'works.w4_desc': 'Дизайн и оформление сайта',
+            'works.w5_tag': 'Постеры',
+            'works.w5_title': 'Постеры',
+            'works.w5_desc': 'Постеры для соцсетей и печати',
+            'works.w6_tag': 'Баннеры',
+            'works.w6_title': 'Баннеры',
+            'works.w6_desc': 'Баннеры для соцсетей и рекламы',
+            'testimonials.title': 'Отзывы',
+            'testimonials.subtitle': 'Что говорят клиенты о нашей работе',
+            'testimonials.t1': 'Всё сделал идеально, подкорректировал по просьбе. Быстро, красиво, недорого.',
+            'testimonials.t1_role': 'Клиент',
+            'testimonials.t2': 'Скин очень класный, нарисовали быстро, советую.',
+            'testimonials.t2_role': 'Клиент',
+            'testimonials.t3': 'Сделали все довольно быстро и качественно. Однозначно пять звезд.',
+            'testimonials.t3_role': 'Клиент',
+            'services.kicker': 'Rc-Pattern',
             'services.title': 'Наши услуги',
             'services.subtitle': 'Что мы предлагаем',
+            'services.all': 'Все услуги',
+            'services.order': 'Заказать работу',
             'services.logos': 'Логотипы',
             'services.logos_desc': 'Создание уникальных логотипов, которые отражают суть вашего бренда и запоминаются клиентам',
             'services.banners': 'Баннеры',
@@ -144,22 +215,80 @@
             'services.social': 'Социальные сети',
             'services.social_desc': 'Оформление профилей, постов и обложек для всех популярных платформ',
             'services.previews': 'Превью и обложки',
-            'services.previews_desc': 'Яркие и привлекательные обложки для видео, подкаотов и других проектов',
+            'services.previews_desc': 'Яркие и привлекательные обложки для видео, подкастов и других проектов',
+            'process.title': 'Как мы работаем',
+            'process.subtitle': 'Четыре простых шага от идеи до готового результата',
+            'process.step1_title': 'Бриф',
+            'process.step1_desc': 'Обсуждаем задачу, стиль, сроки и пожелания к работе',
+            'process.step2_title': 'Концепция',
+            'process.step2_desc': 'Готовим идеи и показываем первые варианты',
+            'process.step3_title': 'Правки',
+            'process.step3_desc': 'Дорабатываем выбранный вариант по вашим комментариям',
+            'process.step4_title': 'Готово',
+            'process.step4_desc': 'Передаём итоговые файлы в удобном формате',
+            'faq.kicker': 'Rc-Pattern',
+            'faq.title': 'Частые вопросы',
+            'faq.subtitle': 'Коротко о том, как заказать работу и что будет дальше',
+            'faq.q1': 'Как заказать работу?',
+            'faq.a1': 'Напишите нам в Telegram, Discord или на почту. Опишите задачу, приложите примеры и напишите желаемые сроки.',
+            'faq.q2': 'Сколько стоит работа?',
+            'faq.a2': 'Цена зависит от сложности и объёма. После брифа мы сообщаем точную стоимость.',
+            'faq.q3': 'Сколько времени занимает заказ?',
+            'faq.a3': 'Простые работы занимают от пары дней. Точный срок мы называем до начала работы.',
+            'faq.q4': 'Можно ли внести правки?',
+            'faq.a4': 'Да. После первой концепции мы дорабатываем выбранный вариант по вашим комментариям.',
+            'faq.q5': 'В каком виде я получу работу?',
+            'faq.a5': 'Мы передаём итоговые файлы в удобном формате: изображения, исходники или оба варианта.',
+            'faq.cta': 'Остались вопросы? Напишите нам',
             'contact.title': 'Связаться с нами',
             'contact.heading': 'Давайте работать вместе',
             'contact.description': 'Мы открыты для сотрудничества, новых проектов и интересных идей. Свяжитесь с нами любым удобным способом.',
             'footer.copyright': '© 2026 Rc-Pattern. Все права защищены.',
-            'page.title': 'Rc-Pattern',
-            'page.description': 'Rc-Pattern - студия дизайна, специализирующаяся на создании логотипов, баннеров и визуальных решений для бизнеса и личных брендов.',
+            'page.home.title': 'Rc-Pattern',
+            'page.home.description': 'Rc-Pattern - студия дизайна, специализирующаяся на создании логотипов, баннеров и визуальных решений для бизнеса и личных брендов.',
+            'page.team.title': 'Команда — Rc-Pattern',
+            'page.team.description': 'Команда студии Rc-Pattern: дизайнеры, арт-дизайнеры и руководители.',
+            'page.works.title': 'Работы — Rc-Pattern',
+            'page.works.description': 'Работы студии Rc-Pattern: логотипы, баннеры, арты, скины и оформление.',
+            'page.services.title': 'Услуги — Rc-Pattern',
+            'page.services.description': 'Услуги студии Rc-Pattern: логотипы, баннеры, визуальная айдентика, дизайн для Discord, соцсети и обложки.',
+            'page.faq.title': 'Вопросы — Rc-Pattern',
+            'page.faq.description': 'Частые вопросы о работе со студией Rc-Pattern: заказ, сроки, правки и оплата.',
             'page.lang_label': 'EN'
         },
         en: {
             'nav.about': 'About',
+            'nav.works': 'Works',
             'nav.team': 'Team',
             'nav.services': 'Services',
+            'nav.faq': 'FAQ',
             'nav.contact': 'Contact',
+            'hero.order': 'Order',
+            'order.title': 'Order a project',
+            'order.subtitle': 'Message us on Telegram — we will discuss the task, deadline and price',
+            'order.label': 'What do you need',
+            'order.cat1': 'Logo',
+            'order.cat2': 'Banner',
+            'order.cat3': 'Identity',
+            'order.cat4': 'Discord',
+            'order.cat5': 'Social media',
+            'order.cat6': 'Previews and covers',
+            'order.cat7': 'Art',
+            'order.cat8': 'Skin',
+            'order.cat9': 'Other',
+            'order.type': 'Type',
+            'order.placeholder': 'Describe the task, style, deadline and your wishes',
+            'order.submit': 'Message us on Telegram',
+            'order.hint': 'Telegram will open with a ready message',
+            'order.copied': 'Message copied — paste it into the chat (Ctrl+V)',
             'hero.tagline': 'Design Studio',
             'hero.description': 'Creating logos, banners and visual solutions for business and personal brands',
+            'marquee.logos': 'LOGOS',
+            'marquee.banners': 'BANNERS',
+            'marquee.identity': 'VISUAL IDENTITY',
+            'marquee.decor': 'BRANDING',
+            'marquee.design': 'DESIGN',
+            'marquee.branding': 'BRANDING',
             'about.title': 'About Us',
             'about.subtitle': 'Rc-Pattern is...',
             'about.intro': 'A graphic design studio specializing in creating logos, banners and visual identity.',
@@ -170,18 +299,67 @@
             'about.experience': 'Years of Experience',
             'about.works': 'Works',
             'about.creativity': 'Creativity',
+            'team.kicker': 'Rc-Pattern',
             'team.title': 'Our Team',
             'team.subtitle': 'These people work every day to make our clients happy',
-            'team.owner': 'Owner',
-            'team.marketing_director': 'Marketing Director',
-            'team.design_director': 'Design Director',
-            'team.clarise007_desc': 'Leads the design process and creates unique visual solutions',
-            'team.ray_desc': 'Responsible for marketing, promotion and studio development',
-            'partners.title': 'Our Partners',
-            'partners.subtitle': 'If you are interested in partnership or sponsorship, please contact us',
-            'partners.designer': 'Designer',
+            'team.all': 'Full team',
+            'team.clarise007_position': 'CEO・Design Director・Art Designer',
+            'team.clarise007_desc': 'Leads the studio and design process and creates visual solutions',
+            'team.shtordin_position': 'Marketing Director',
+            'team.shtordin_desc': 'Responsible for marketing, promotion and studio growth',
+            'team.alliva8_position': 'Art Designer',
+            'team.alliva8_desc': 'Creates art, banners and branding for studio projects',
+            'team.zozhaa_position': 'Art Designer',
+            'team.zozhaa_desc': 'Creates art and visual solutions for studio projects',
+            'team.rel1ca_position': 'Art Design Director',
+            'team.rel1ca_desc': 'Guides the art team and keeps the quality of work high',
+            'why.cta': 'Why Us',
+            'why.title': 'Why Us',
+            'why.subtitle': 'What you get when you work with us',
+            'why.c1_title': 'True to the brief',
+            'why.c1_desc': 'We listen to your task and make it the way you need, not the easy way for us',
+            'why.c2_title': 'Fast deadlines',
+            'why.c2_desc': 'Simple works take a few days. We name the exact deadline before we start',
+            'why.c3_title': 'Always in touch',
+            'why.c3_desc': 'We reply on Telegram and Discord and keep you updated at every step',
+            'why.c4_title': 'Revisions included',
+            'why.c4_desc': 'We refine the chosen option based on your comments',
+            'works.kicker': 'Rc-Pattern',
+            'works.title': 'Our Works',
+            'works.subtitle': 'A few examples of our work',
+            'works.all': 'More works',
+            'works.order': 'I want the same',
+            'works.w1_tag': 'Skins',
+            'works.w1_title': 'Character skin',
+            'works.w1_desc': 'Skin drawn from the client\'s description',
+            'works.w2_tag': 'Art',
+            'works.w2_title': 'Art',
+            'works.w2_desc': 'Custom drawings and art',
+            'works.w3_tag': 'Covers',
+            'works.w3_title': 'Video cover',
+            'works.w3_desc': 'Cover and preview for a video',
+            'works.w4_tag': 'Websites',
+            'works.w4_title': 'Website design',
+            'works.w4_desc': 'Design and styling for a website',
+            'works.w5_tag': 'Posters',
+            'works.w5_title': 'Posters',
+            'works.w5_desc': 'Posters for social media and print',
+            'works.w6_tag': 'Banners',
+            'works.w6_title': 'Banners',
+            'works.w6_desc': 'Banners for social media and ads',
+            'testimonials.title': 'Reviews',
+            'testimonials.subtitle': 'What clients say about our work',
+            'testimonials.t1': 'Did everything perfectly and adjusted it on request. Fast, beautiful, inexpensive.',
+            'testimonials.t1_role': 'Client',
+            'testimonials.t2': 'The skin is very cool, they drew it fast, I recommend.',
+            'testimonials.t2_role': 'Client',
+            'testimonials.t3': 'They did everything quite fast and with high quality. Definitely five stars.',
+            'testimonials.t3_role': 'Client',
+            'services.kicker': 'Rc-Pattern',
             'services.title': 'Our Services',
             'services.subtitle': 'What we offer',
+            'services.all': 'All services',
+            'services.order': 'Order a project',
             'services.logos': 'Logos',
             'services.logos_desc': 'Creating unique logos that reflect the essence of your brand and are memorable to customers',
             'services.banners': 'Banners',
@@ -194,12 +372,44 @@
             'services.social_desc': 'Profile design, posts and covers for all popular platforms',
             'services.previews': 'Previews and Covers',
             'services.previews_desc': 'Bright and attractive covers for videos, podcasts and other projects',
+            'process.title': 'How we work',
+            'process.subtitle': 'Four simple steps from idea to result',
+            'process.step1_title': 'Brief',
+            'process.step1_desc': 'We discuss the task, style, deadline and your wishes',
+            'process.step2_title': 'Concept',
+            'process.step2_desc': 'We prepare ideas and show the first options',
+            'process.step3_title': 'Revisions',
+            'process.step3_desc': 'We refine the chosen option based on your comments',
+            'process.step4_title': 'Done',
+            'process.step4_desc': 'We send the final files in a convenient format',
+            'faq.kicker': 'Rc-Pattern',
+            'faq.title': 'FAQ',
+            'faq.subtitle': 'Short answers about ordering and what happens next',
+            'faq.q1': 'How do I order?',
+            'faq.a1': 'Write to us on Telegram, Discord or email. Describe the task, attach examples and tell us your deadline.',
+            'faq.q2': 'How much does it cost?',
+            'faq.a2': 'The price depends on complexity and scope. We give the exact price after the brief.',
+            'faq.q3': 'How long does an order take?',
+            'faq.a3': 'Simple works take a few days. We tell you the exact deadline before we start.',
+            'faq.q4': 'Can I ask for changes?',
+            'faq.a4': 'Yes. After the first concept we refine the chosen option based on your comments.',
+            'faq.q5': 'What files will I get?',
+            'faq.a5': 'We send the final files in a convenient format: images, source files or both.',
+            'faq.cta': 'Still have questions? Write to us',
             'contact.title': 'Contact Us',
             'contact.heading': "Let's work together",
             'contact.description': 'We are open to collaboration, new projects and interesting ideas. Contact us in any convenient way.',
             'footer.copyright': '© 2026 Rc-Pattern. All rights reserved.',
-            'page.title': 'Rc-Pattern',
-            'page.description': 'Rc-Pattern - design studio specializing in creating logos, banners and visual solutions for business and personal brands.',
+            'page.home.title': 'Rc-Pattern',
+            'page.home.description': 'Rc-Pattern - design studio specializing in creating logos, banners and visual solutions for business and personal brands.',
+            'page.team.title': 'Team — Rc-Pattern',
+            'page.team.description': 'Rc-Pattern team: designers, art designers and managers.',
+            'page.works.title': 'Works — Rc-Pattern',
+            'page.works.description': 'Rc-Pattern works: logos, banners, art, skins and design.',
+            'page.services.title': 'Services — Rc-Pattern',
+            'page.services.description': 'Rc-Pattern services: logos, banners, visual identity, Discord design, social media and covers.',
+            'page.faq.title': 'FAQ — Rc-Pattern',
+            'page.faq.description': 'Frequently asked questions about working with Rc-Pattern: ordering, deadlines, revisions and payment.',
             'page.lang_label': 'RU'
         }
     };
@@ -218,9 +428,18 @@
             }
         });
 
-        if (dict['page.title']) document.title = dict['page.title'];
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (dict[key] !== undefined) {
+                el.setAttribute('placeholder', dict[key]);
+            }
+        });
+
+        const titleKey = 'page.' + page + '.title';
+        const descKey = 'page.' + page + '.description';
+        if (dict[titleKey]) document.title = dict[titleKey];
         const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc && dict['page.description']) metaDesc.setAttribute('content', dict['page.description']);
+        if (metaDesc && dict[descKey]) metaDesc.setAttribute('content', dict[descKey]);
 
         const langText = document.getElementById('langText');
         if (langText) langText.textContent = dict['page.lang_label'];
@@ -244,9 +463,15 @@
     // ============================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            if (href === '#') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            const target = document.querySelector(href);
             if (target) {
+                e.preventDefault();
                 target.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
@@ -270,6 +495,7 @@
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
             }
         });
     }, observerOptions);
@@ -295,9 +521,6 @@
 
     setTimeout(markLoaded, 500);
 
-    // ============================
-    // Logo Image Loading
-    // ============================
     const logoImg = document.getElementById('logoImg');
     if (logoImg) {
         if (logoImg.complete) {
