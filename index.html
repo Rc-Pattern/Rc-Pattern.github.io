@@ -4,23 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rc-Pattern</title>
-    <link rel="icon" type="image/png" href="Logo.png">
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/RSP6f3R0/Logo.png">
     <meta name="description" content="Rc-Pattern - студия дизайна, специализирующаяся на создании логотипов, баннеров и визуальных решений для бизнеса и личных брендов.">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
 
     <!-- Navigation -->
     <nav class="main-nav" id="mainNav">
         <div class="nav-inner">
-            <a href="#" class="logo">
-                <img src="Logo.png" alt="Rc-Pattern" class="logo-img" id="logoImg">
+            <a href="./" class="logo">
+                <img src="https://i.postimg.cc/RSP6f3R0/Logo.png" alt="Rc-Pattern" class="logo-img" id="logoImg">
                 Rc-Pattern
             </a>
             <ul class="nav-links">
                 <li><a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">О нас</a></li>
-                <li><a href="#team" class="nav-link" data-section="team" data-i18n="nav.team">Команда</a></li>
-                <li><a href="#services" class="nav-link" data-section="services" data-i18n="nav.services">Услуги</a></li>
+                <li><a href="./works/" class="nav-link" data-i18n="nav.works">Работы</a></li>
+                <li><a href="./team/" class="nav-link" data-i18n="nav.team">Команда</a></li>
+                <li><a href="./services/" class="nav-link" data-i18n="nav.services">Услуги</a></li>
+                <li><a href="./faq/" class="nav-link" data-i18n="nav.faq">Вопросы</a></li>
                 <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Связь</a></li>
             </ul>
             <div class="nav-actions">
@@ -46,8 +48,10 @@
     <div class="mobile-menu" id="mobileMenu">
         <div class="mobile-nav">
             <a href="#about" class="mobile-nav-link" data-i18n="nav.about">О нас</a>
-            <a href="#team" class="mobile-nav-link" data-i18n="nav.team">Команда</a>
-            <a href="#services" class="mobile-nav-link" data-i18n="nav.services">Услуги</a>
+            <a href="./works/" class="mobile-nav-link" data-i18n="nav.works">Работы</a>
+            <a href="./team/" class="mobile-nav-link" data-i18n="nav.team">Команда</a>
+            <a href="./services/" class="mobile-nav-link" data-i18n="nav.services">Услуги</a>
+            <a href="./faq/" class="mobile-nav-link" data-i18n="nav.faq">Вопросы</a>
             <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Связь</a>
         </div>
     </div>
@@ -58,14 +62,14 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <div class="hero-logo">
-                <img src="Logo.png" alt="Rc-Pattern Logo" class="hero-logo-img">
+                <img src="https://i.postimg.cc/RSP6f3R0/Logo.png" alt="Rc-Pattern Logo" class="hero-logo-img">
             </div>
             <h1 class="hero-name">Rc-Pattern</h1>
             <p class="hero-tagline" data-i18n="hero.tagline">Студия дизайна</p>
             <p class="hero-description" data-i18n="hero.description">Создаём логотипы, баннеры и визуальные решения для бизнеса и личных брендов</p>
             <div class="hero-cta">
-                <a href="#contact" class="btn btn-primary" data-i18n="nav.contact">Связаться</a>
-                <a href="#services" class="btn btn-outline" data-i18n="nav.services">Услуги</a>
+                <a href="#order" class="btn btn-primary" data-i18n="hero.order">Заказать</a>
+                <a href="#why" class="btn btn-outline" data-i18n="why.cta">Почему мы</a>
             </div>
         </div>
     </section>
@@ -74,28 +78,28 @@
     <div class="marquee-wrapper">
         <div class="marquee-track">
             <div class="marquee-content" aria-hidden="true">
-                <span>ЛОГОТИПЫ</span> <span class="marquee-dot">✦</span>
-                <span>БАННЕРЫ</span> <span class="marquee-dot">✦</span>
-                <span>ВИЗУАЛЬНАЯ АЙДЕНТИКА</span> <span class="marquee-dot">✦</span>
-                <span>ОФОРМЛЕНИЕ</span> <span class="marquee-dot">✦</span>
-                <span>ДИЗАЙН</span> <span class="marquee-dot">✦</span>
-                <span>БРЕНДИНГ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.logos">ЛОГОТИПЫ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.banners">БАННЕРЫ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.identity">ВИЗУАЛЬНАЯ АЙДЕНТИКА</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.decor">ОФОРМЛЕНИЕ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.design">ДИЗАЙН</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.branding">БРЕНДИНГ</span> <span class="marquee-dot">✦</span>
             </div>
             <div class="marquee-content" aria-hidden="true">
-                <span>ЛОГОТИПЫ</span> <span class="marquee-dot">✦</span>
-                <span>БАННЕРЫ</span> <span class="marquee-dot">✦</span>
-                <span>ВИЗУАЛЬНАЯ АЙДЕНТИКА</span> <span class="marquee-dot">✦</span>
-                <span>ОФОРМЛЕНИЕ</span> <span class="marquee-dot">✦</span>
-                <span>ДИЗАЙН</span> <span class="marquee-dot">✦</span>
-                <span>БРЕНДИНГ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.logos">ЛОГОТИПЫ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.banners">БАННЕРЫ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.identity">ВИЗУАЛЬНАЯ АЙДЕНТИКА</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.decor">ОФОРМЛЕНИЕ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.design">ДИЗАЙН</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.branding">БРЕНДИНГ</span> <span class="marquee-dot">✦</span>
             </div>
             <div class="marquee-content" aria-hidden="true">
-                <span>ЛОГОТИПЫ</span> <span class="marquee-dot">✦</span>
-                <span>БАННЕРЫ</span> <span class="marquee-dot">✦</span>
-                <span>ВИЗУАЛЬНАЯ АЙДЕНТИКА</span> <span class="marquee-dot">✦</span>
-                <span>ОФОРМЛЕНИЕ</span> <span class="marquee-dot">✦</span>
-                <span>ДИЗАЙН</span> <span class="marquee-dot">✦</span>
-                <span>БРЕНДИНГ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.logos">ЛОГОТИПЫ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.banners">БАННЕРЫ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.identity">ВИЗУАЛЬНАЯ АЙДЕНТИКА</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.decor">ОФОРМЛЕНИЕ</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.design">ДИЗАЙН</span> <span class="marquee-dot">✦</span>
+                <span data-i18n="marquee.branding">БРЕНДИНГ</span> <span class="marquee-dot">✦</span>
             </div>
         </div>
     </div>
@@ -134,94 +138,87 @@
         </div>
     </section>
 
-    <!-- Team Section -->
-    <section id="team">
+    <!-- Why Us Section -->
+    <section id="why">
         <div class="section-header">
-            <h2 class="section-title" data-i18n="team.title">Наша команда</h2>
-            <p class="section-subtitle" data-i18n="team.subtitle">Эти люди работают каждый день, чтобы сделать наших клиентов счастливыми</p>
+            <h2 class="section-title" data-i18n="why.title">Почему мы</h2>
+            <p class="section-subtitle" data-i18n="why.subtitle">Что вы получаете, когда работаете с нами</p>
         </div>
-        <div class="team-grid">
-            <div class="team-card fade-in" style="--delay:1">
-                <div class="team-avatar">
-                    <img src="Clarise007.png" alt="Clarise007">
-                </div>
-                <div class="team-info">
-                    <div class="team-name">Clarise007</div>
-                    <div class="team-role" data-i18n="team.owner">Owner</div>
-                    <div class="team-position" data-i18n="team.design_director">Design Director</div>
-                    <div class="team-desc" data-i18n="team.clarise007_desc">Руководит дизайнерским процессом и создаёт уникальные визуальные решения</div>
+        <div class="why-grid">
+            <div class="why-card fade-in" style="--delay:1">
+                <div class="why-num">01</div>
+                <h3 class="why-title" data-i18n="why.c1_title">Точно по брифу</h3>
+                <p class="why-desc" data-i18n="why.c1_desc">Слушаем задачу и делаем так, как нужно вам, а не как проще нам</p>
+            </div>
+            <div class="why-card fade-in" style="--delay:2">
+                <div class="why-num">02</div>
+                <h3 class="why-title" data-i18n="why.c2_title">Быстрые сроки</h3>
+                <p class="why-desc" data-i18n="why.c2_desc">Простые работы занимают пару дней. Точный срок называем до старта</p>
+            </div>
+            <div class="why-card fade-in" style="--delay:3">
+                <div class="why-num">03</div>
+                <h3 class="why-title" data-i18n="why.c3_title">Всегда на связи</h3>
+                <p class="why-desc" data-i18n="why.c3_desc">Отвечаем в Telegram и Discord, держим вас в курсе на каждом этапе</p>
+            </div>
+            <div class="why-card fade-in" style="--delay:4">
+                <div class="why-num">04</div>
+                <h3 class="why-title" data-i18n="why.c4_title">Правки включены</h3>
+                <p class="why-desc" data-i18n="why.c4_desc">Дорабатываем выбранный вариант по вашим комментариям</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="testimonials.title">Отзывы</h2>
+            <p class="section-subtitle" data-i18n="testimonials.subtitle">Что говорят клиенты о нашей работе</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in" style="--delay:1">
+                <p class="testimonial-text" data-i18n="testimonials.t1">Всё сделал идеально, подкорректировал по просьбе. Быстро, красиво, недорого.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">J</div>
+                    <div>
+                        <div class="testimonial-name">Jdhdhdhdhid</div>
+                        <div class="testimonial-role" data-i18n="testimonials.t1_role">Клиент</div>
+                    </div>
                 </div>
             </div>
-            <div class="team-card fade-in" style="--delay:2">
-                <div class="team-avatar">
-                    <img src="R-tay.jpg" alt="R-tay">
+            <div class="testimonial-card fade-in" style="--delay:2">
+                <p class="testimonial-text" data-i18n="testimonials.t2">Скин очень класный, нарисовали быстро, советую.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">Y</div>
+                    <div>
+                        <div class="testimonial-name">Ytyaqq</div>
+                        <div class="testimonial-role" data-i18n="testimonials.t2_role">Клиент</div>
+                    </div>
                 </div>
-                <div class="team-info">
-                    <div class="team-name">R-tay</div>
-                    <div class="team-role" data-i18n="team.owner">Owner</div>
-                    <div class="team-position" data-i18n="team.marketing_director">Marketing Director</div>
-                    <div class="team-desc" data-i18n="team.ray_desc">Отвечает за маркетинг, продвижение и развитие студии</div>
+            </div>
+            <div class="testimonial-card fade-in" style="--delay:3">
+                <p class="testimonial-text" data-i18n="testimonials.t3">Сделали все довольно быстро и качественно. Однозначно пять звезд.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">C</div>
+                    <div>
+                        <div class="testimonial-name">Chizhik22</div>
+                        <div class="testimonial-role" data-i18n="testimonials.t3_role">Клиент</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Partners Section -->
-    <section id="partners">
+    <!-- Order Section -->
+    <section id="order">
         <div class="section-header">
-            <h2 class="section-title" data-i18n="partners.title">Наши партнёры</h2>
-            <p class="section-subtitle" data-i18n="partners.subtitle">Если вас интересует партнерство или спонсорство, пожалуйста, свяжитесь с нами</p>
+            <h2 class="section-title" data-i18n="order.title">Заказать работу</h2>
+            <p class="section-subtitle" data-i18n="order.subtitle">Напишите нам в Telegram — обсудим задачу, сроки и стоимость</p>
         </div>
-        <div class="partners-grid">
-            <div class="partner-card fade-in" style="--delay:1">
-                <div class="partner-avatar">
-                    <img src="zozhaa_art.png" alt="zozhaa_art" style="width:100%;height:100%;object-fit:cover;">
-                </div>
-                <div class="partner-info">
-                    <div class="partner-name">zozhaa_art</div>
-                    <div class="partner-role" data-i18n="partners.designer">Designer</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services">
-        <div class="section-header">
-            <h2 class="section-title" data-i18n="services.title">Наши услуги</h2>
-            <p class="section-subtitle" data-i18n="services.subtitle">Что мы предлагаем</p>
-        </div>
-        <div class="services-grid">
-            <div class="service-card fade-in" style="--delay:1">
-                <div class="service-icon">🎨</div>
-                <h3 class="service-name" data-i18n="services.logos">Логотипы</h3>
-                <p class="service-desc" data-i18n="services.logos_desc">Создание уникальных логотипов, которые отражают суть вашего бренда и запоминаются клиентам</p>
-            </div>
-            <div class="service-card fade-in" style="--delay:2">
-                <div class="service-icon">🖼️</div>
-                <h3 class="service-name" data-i18n="services.banners">Баннеры</h3>
-                <p class="service-desc" data-i18n="services.banners_desc">Профессиональные баннеры для социальных сетей, сайтов и рекламных кампаний</p>
-            </div>
-            <div class="service-card fade-in" style="--delay:3">
-                <div class="service-icon">✨</div>
-                <h3 class="service-name" data-i18n="services.branding">Визуальная айдентика</h3>
-                <p class="service-desc" data-i18n="services.branding_desc">Комплексное оформление бренда: от визиток до фирменного стиля</p>
-            </div>
-            <div class="service-card fade-in" style="--delay:4">
-                <div class="service-icon">🎮</div>
-                <h3 class="service-name" data-i18n="services.discord">Дизайн для Discord</h3>
-                <p class="service-desc" data-i18n="services.discord_desc">Оформление серверов, эмодзи, стикеры и другие элементы для Discord</p>
-            </div>
-            <div class="service-card fade-in" style="--delay:5">
-                <div class="service-icon">📱</div>
-                <h3 class="service-name" data-i18n="services.social">Социальные сети</h3>
-                <p class="service-desc" data-i18n="services.social_desc">Оформление профилей, постов и обложек для всех популярных платформ</p>
-            </div>
-            <div class="service-card fade-in" style="--delay:6">
-                <div class="service-icon">🎬</div>
-                <h3 class="service-name" data-i18n="services.previews">Превью и обложки</h3>
-                <p class="service-desc" data-i18n="services.previews_desc">Яркие и привлекательные обложки для видео, подкаотов и других проектов</p>
-            </div>
+        <div class="order-cta-wrap fade-in">
+            <a href="https://t.me/Rc_Pattern?direct" target="_blank" rel="noopener noreferrer" class="order-cta">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <span data-i18n="order.submit">Написать в Telegram</span>
+            </a>
         </div>
     </section>
 
@@ -234,14 +231,14 @@
             <h3 data-i18n="contact.heading">Давайте работать вместе</h3>
             <p data-i18n="contact.description">Мы открыты для сотрудничества, новых проектов и интересных идей. Свяжитесь с нами любым удобным способом.</p>
             <div class="contact-icons">
-                <a href="https://discord.gg/DrugCtPr3g" target="_blank" rel="noopener noreferrer" class="contact-icon-link" aria-label="Discord">
+                <a href="https://discord.com/channels/1449820221606068288/1449827826680332389" target="_blank" rel="noopener noreferrer" class="contact-icon-link" aria-label="Discord">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
                 </a>
-                <a href="https://t.me/Claray_Disign?direct" target="_blank" rel="noopener noreferrer" class="contact-icon-link" aria-label="Telegram">
+                <a href="https://t.me/Rc_Pattern?direct" target="_blank" rel="noopener noreferrer" class="contact-icon-link" aria-label="Telegram">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 </a>
                 <a href="https://playerok.com/profile/RcPattern/products" target="_blank" rel="noopener noreferrer" class="contact-icon-link" aria-label="Playerok">
-                    <img src="Playerok.png" alt="Playerok" style="width:32px;height:32px;object-fit:contain;">
+                    <img src="https://i.postimg.cc/Vf7rMSRn/Playerok.png" alt="Playerok" style="width:32px;height:32px;object-fit:contain;">
                 </a>
             </div>
             <div class="contact-emails">
