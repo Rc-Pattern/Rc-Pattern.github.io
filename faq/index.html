@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопросы — Rc-Pattern</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/RSP6f3R0/Logo.png">
+    <meta name="description" content="Частые вопросы о работе со студией Rc-Pattern: заказ, сроки, правки и оплата.">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-page="faq">
+
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-inner">
+            <a href="../" class="logo">
+                <img src="https://i.postimg.cc/RSP6f3R0/Logo.png" alt="Rc-Pattern" class="logo-img" id="logoImg">
+                Rc-Pattern
+            </a>
+            <ul class="nav-links">
+                <li><a href="../#about" class="nav-link" data-i18n="nav.about">О нас</a></li>
+                <li><a href="../works/" class="nav-link" data-i18n="nav.works">Работы</a></li>
+                <li><a href="../team/" class="nav-link" data-i18n="nav.team">Команда</a></li>
+                <li><a href="../services/" class="nav-link" data-i18n="nav.services">Услуги</a></li>
+                <li><a href="./" class="nav-link active" aria-current="page" data-i18n="nav.faq">Вопросы</a></li>
+                <li><a href="../#contact" class="nav-link" data-i18n="nav.contact">Связь</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="lang-toggle" id="langToggle" aria-label="Переключить язык">
+                    <span class="lang-text" id="langText">EN</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-nav">
+            <a href="../#about" class="mobile-nav-link" data-i18n="nav.about">О нас</a>
+            <a href="../works/" class="mobile-nav-link" data-i18n="nav.works">Работы</a>
+            <a href="../team/" class="mobile-nav-link" data-i18n="nav.team">Команда</a>
+            <a href="../services/" class="mobile-nav-link" data-i18n="nav.services">Услуги</a>
+            <a href="./" class="mobile-nav-link" data-i18n="nav.faq">Вопросы</a>
+            <a href="../#contact" class="mobile-nav-link" data-i18n="nav.contact">Связь</a>
+        </div>
+    </div>
+
+    <header class="page-hero">
+        <span class="page-kicker" data-i18n="faq.kicker">Rc-Pattern</span>
+        <h1 class="page-heading" data-i18n="faq.title">Частые вопросы</h1>
+        <p class="page-lead" data-i18n="faq.subtitle">Коротко о том, как заказать работу и что будет дальше</p>
+    </header>
+
+    <section class="page-section page-section-narrow">
+        <div class="faq-list">
+            <details class="faq-item fade-in" style="--delay:1">
+                <summary class="faq-question" data-i18n="faq.q1">Как заказать работу?</summary>
+                <p class="faq-answer" data-i18n="faq.a1">Напишите нам в Telegram, Discord или на почту. Опишите задачу, приложите примеры и напишите желаемые сроки.</p>
+            </details>
+            <details class="faq-item fade-in" style="--delay:2">
+                <summary class="faq-question" data-i18n="faq.q2">Сколько стоит работа?</summary>
+                <p class="faq-answer" data-i18n="faq.a2">Цена зависит от сложности и объёма. После брифа мы сообщаем точную стоимость.</p>
+            </details>
+            <details class="faq-item fade-in" style="--delay:3">
+                <summary class="faq-question" data-i18n="faq.q3">Сколько времени занимает заказ?</summary>
+                <p class="faq-answer" data-i18n="faq.a3">Простые работы занимают от пары дней. Точный срок мы называем до начала работы.</p>
+            </details>
+            <details class="faq-item fade-in" style="--delay:4">
+                <summary class="faq-question" data-i18n="faq.q4">Можно ли внести правки?</summary>
+                <p class="faq-answer" data-i18n="faq.a4">Да. После первой концепции мы дорабатываем выбранный вариант по вашим комментариям.</p>
+            </details>
+            <details class="faq-item fade-in" style="--delay:5">
+                <summary class="faq-question" data-i18n="faq.q5">В каком виде я получу работу?</summary>
+                <p class="faq-answer" data-i18n="faq.a5">Мы передаём итоговые файлы в удобном формате: изображения, исходники или оба варианта.</p>
+            </details>
+        </div>
+        <div class="section-cta">
+            <a href="../#contact" class="btn btn-primary" data-i18n="faq.cta">Остались вопросы? Напишите нам</a>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer.copyright">&copy; 2026 Rc-Pattern. Все права защищены.</p>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Наверх">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <script src="../app.js"></script>
+</body>
+</html>
